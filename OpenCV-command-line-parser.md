@@ -1,3 +1,4 @@
+## abstract
 Let's decide the program parameter at the run-time and don't hard-code the values
 
 Now, there are several ways to set different behaviour for a single program
@@ -14,10 +15,11 @@ Passing option is quite common way to change the behaviour of the program.
 
 Now, from the program side, you'll get the list of strings, which you have to parse them in the prgoram
 
-There is a cv::CommandLineParser in OpenCV, which helps you to parse the strings to parameters.
+## cv::CommandLineParser
+There is a ```cv::CommandLineParser``` in OpenCV, which helps you to parse the strings to parameters.
 There are already many articles which describes about this class, but once again, I'd like to write it down here.
 
-
+## defining
 Let's see how it works.  There are plenty of examples in the ```sample``` code in OpenCV.
 Here's the part from ```samples\cpp\letter_recog.cpp```
 
@@ -59,4 +61,44 @@ Tells that this program accepts ```data```, ```save```,```load```,```boost```, `
 Also, ```knn knearset``` stands that both```knn``` and ```knearest``` stands for same option.
 This kind of alias is usefull for ```-h``` and ```--help``` to act same way.
 
-Each parameters has to have a name.  Thus, ```head```like options, i.e. ```head -20 main.cpp```.
+Each parameters has to have a name.  Thus, ```head```like options, i.e. ```head -20 main.cpp``` which shows the first 20 lines from ```main.cpp```, isn't acceptable.
+Second, you can specify default value for each parameter.  In the following example, ```data``` option has default value ```../data/letter-recognition.data```
+And the last part defines the explanation of the parameter.  It's supposed to be outputted when help is requested.
+
+
+Of course, don't forget to pass the ```argv``` and ```argc``` to the ```CommandLineParser```
+
+
+## retrieving
+
+Now the program accepts command line option.  Let's read it from the program.
+To read the parameter, you need to specify the name and the type of the parameter.
+```cpp
+data_filename = parser.get<string>("data");
+```
+This shows how to get the ```data``` option from the command line
+You specify ```"data"``` and the type as ```string```.
+For another example, you can retrieve your threshold as following
+
+```cpp
+threshold = parser.get<double>("threshold");
+```
+or if you wish the type to be int,
+```cpp
+threshold = parser.get<int>("threshold");
+```
+this will work.
+
+
+## passing
+Now from the command line, you need to specify the option in either of following
+  * ```-h```
+  * ```--help```
+  * ```--threshold=20```
+
+For some linux-like command, option specify such as ```ls -ltr``` which is equal to ```ls -l -t -r``` is acceptable.
+Unofrtunately, this type of option is not accepted in OpenCV. If you specify ```-ltr``` for the option, it will be parsed as ```"ltr"``` and not separated.
+Also, if a value is passed to option, it has to be express using ```=```.
+For instance, ```-n=20``` will pass 20 to option ```"n"``` but ```-20``` option will not work.
+
+
