@@ -31,7 +31,11 @@ int main()
 }
 ```
 
-* Now, when you ran this program, you ran in to a run time error, with following message
+* Now, when you ran this program, you ran in to a run time error, 
+
+![runTimeError-OpenCV](https://qiita-image-store.s3.amazonaws.com/0/12162/e299a1ec-3675-9faa-32b5-f7e94bd897bc.png)
+
+.. with following message
 
 ```
 OpenCV Error: Assertion failed (nelems >= 0) in cv::drawChessboardCorners, file C:\Users\foo\work\opencv\modules\calib3d\src\calibinit.cpp, line 2090
@@ -41,6 +45,8 @@ OpenCV Error: Assertion failed (nelems >= 0) in cv::drawChessboardCorners, file 
 
 ## debug mode & step in
 On Windows, there's widely used "step into" feature on Visual Studio.  This will let you "Step into" a function, and help you to find the error to the source. Let's try step into OpenCV
+
+![trace00.gif](https://qiita-image-store.s3.amazonaws.com/0/12162/c661dcae-a5fe-c6d1-f05b-a420aced919e.gif)
 
 Hmm ? something went wrong ?
 
@@ -55,7 +61,11 @@ If you are able to step into the code, Visual Studio will let you where it happe
 For debug mode, you need to link the source correctly to debug built library.  Don't worry, [Let CMake handle it](https://github.com/tomoaki0705/opencv/wiki/Universal-OpenCV-Project)
 
 ## time to step into OpenCV
-In this case, ```nelem``` was from the input points coordinate. Now before you arrive to ```cv::drawChessboardCorners```, you need to go through the constructor of ```InputArray```, ```InputOutputArray``` and ```cv::Size```.
+In this case, ```nelem``` was from the input points coordinate.
+
+![trace01.gif](https://qiita-image-store.s3.amazonaws.com/0/12162/13aa55c8-1b13-e69e-f5c4-22edb31de770.gif)
+
+Now before you arrive to ```cv::drawChessboardCorners```, you need to go through the constructor of ```InputArray```, ```InputOutputArray``` and ```cv::Size```.
 ```InputArray``` and ```InputOutputArray``` are called "proxy class" which handles the difference of the data type.  It was introduced from OpenCV 2.3.
 Now to arrive inside the drawChessboardCorners, you need to step into and step out from the function several times.  When you see it first time, it's bit surprising since the screen jumps a lot from one to other.  You'll get use to it.
 
